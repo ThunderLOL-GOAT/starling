@@ -101,7 +101,11 @@ fn check_folder(args: &[String]) -> Result<(), String> {
             .ok_or("verify needs the release's folder")?,
     );
     let keys = if keys.is_empty() {
-        horizon_release_sign::trusted_keys_for(repository)
+        if horizon_release_sign::is_sdk(&tag) {
+            horizon_release_sign::sdk_keys_for(repository)
+        } else {
+            horizon_release_sign::trusted_keys_for(repository)
+        }
     } else {
         parse_keys(&keys.join("\n"))?
     };
