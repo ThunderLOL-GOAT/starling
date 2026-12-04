@@ -1,0 +1,3 @@
+# ThunderLOL-GOAT/starling custom SDK signing keys only.
+# These keys cannot authorize game or launcher releases.
+Slv3ZAtX5M1kMD5us8eziVqDu99ly5VUAT7x1QSs2gI=
