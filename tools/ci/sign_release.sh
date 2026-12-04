@@ -56,7 +56,12 @@ sign_with() {  # the key file in $1: both messages, then the key goes
   rm -f "$1"
 }
 
-if [[ -n "${EPHEMERAL:-}" ]]; then
+if [[ "${SDK_ONLY:-}" == yes ]]; then
+  # The custom fork's SDK key is deliberately separate from game/launcher release keys.
+  [[ -n "${SDK_SIGNING_KEY:-}" ]] || { echo "SDK_SIGNING_KEY is required for a custom SDK publish" >&2; exit 1; }
+  printf '%s' "$SDK_SIGNING_KEY" | base64 --decode > "$work/key"
+  sign_with "$work/key"
+elif [[ -n "${EPHEMERAL:-}" ]]; then
   "$openssl" genpkey -algorithm ed25519 -outform DER -out "$work/key"
   "$openssl" pkey -inform DER -in "$work/key" -pubout -outform DER | tail -c 32 | base64 > "$dir/ephemeral.pub"
   sign_with "$work/key"
