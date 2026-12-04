@@ -31,6 +31,7 @@ pub const SIGNATURE_V2: &str = "SHA256SUMS.v2.sig";
 const KEYS: &str = include_str!("../release-keys.txt");
 const LEGACY: &str = include_str!("../legacy-releases.txt");
 const FORK_KEYS: &str = include_str!("../fork-release-keys.txt");
+const SDK_KEYS: &str = include_str!("../sdk-release-keys.txt");
 
 /// An Ed25519 public key.
 pub type PublicKey = [u8; 32];
@@ -52,14 +53,15 @@ pub fn trusted_keys_for(repository: &str) -> Vec<PublicKey> {
 /// key is reported on stderr and adds nothing.
 pub const SDK_KEY_VAR: &str = "HORIZON_SDK_TRUSTED_KEY";
 
-/// The keys an SDK release (`sdk-<build>`) may be signed with: [`trusted_keys_for`] and, in a build with
-/// `debug_assertions` only, the key in [`SDK_KEY_VAR`]. The daily run signs its own SDK with a throwaway key per
-/// run and hands the public half to a debug-assertions launcher through that variable, so its SDK is checked end
-/// to end without a release key. A release build does not compile the variable's lookup at all, so no environment
-/// can add trust to a shipped launcher or `cargo horizon-mod`. SDK trust only: game and launcher releases are
-/// checked with [`trusted_keys_for`].
+/// The keys an SDK release (`sdk-<build>`) may be signed with. The custom fork has a separate
+/// SDK-only trust file: it cannot authorize game or launcher releases. Upstream and the existing
+/// arismoko fork continue using their established release keys. Debug builds may additionally
+/// trust the one-off key in [`SDK_KEY_VAR`] for local testing.
 pub fn sdk_keys_for(repository: &str) -> Vec<PublicKey> {
     let mut keys = trusted_keys_for(repository);
+    if repository == "ThunderLOL-GOAT/starling" {
+        keys.extend(parse_keys(SDK_KEYS).unwrap_or_default());
+    }
     keys.extend(extra_sdk_keys());
     keys
 }
