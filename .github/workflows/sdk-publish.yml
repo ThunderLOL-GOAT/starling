@@ -127,6 +127,8 @@ jobs:
       # Where the key is: whatever the caller says, the real key signs only a commit of main.
       - name: The commit is on the selected publishing branch
         if: ${{ inputs.publish && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/custom-sdk-trust') }}
+        env:
+          SDK_SIGNING_KEY: ${{ github.ref == 'refs/heads/custom-sdk-trust' && secrets.SDK_SIGNING_KEY || '' }}
         run: |
           if [[ "$GITHUB_REF" == refs/heads/main ]]; then
             git fetch -q --no-tags --filter=blob:none origin +refs/heads/main:refs/remotes/origin/main
