@@ -5,6 +5,7 @@
 # environment's secrets). The job that runs this holds the private keys, so it runs nothing from the repository
 # but this file, which calls only the runner's sha256sum and OpenSSL; the publish job then checks the result
 # with horizon-release-sign, as launchers do.
+# SDK_ONLY=yes signs only a custom SDK with SDK_SIGNING_KEY (base64 PKCS#8); it is never used for game releases.
 # EPHEMERAL=yes (dry runs) signs with a throwaway key instead and writes its public key to ephemeral.pub.
 # ALSO_FOR=<version> (Nightlies and snapshots) signs the same SHA256SUMS a second time, for
 # "horizon release <ALSO_FOR>\n", into SHA256SUMS.v2.sig, with the same key(s): the build's own version
