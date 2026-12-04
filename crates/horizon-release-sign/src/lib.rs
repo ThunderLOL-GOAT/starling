@@ -619,6 +619,17 @@ mod tests {
     /// Runs in both profiles (CI runs it with `--release` too): the variable's key is trusted for an SDK
     /// exactly when `debug_assertions` is on, and never for a game or launcher release.
     #[test]
+    fn custom_fork_sdk_key_is_not_a_game_release_key() {
+        let sdk = parse_keys(SDK_KEYS).unwrap();
+        assert_eq!(sdk.len(), 1);
+        let repository = "ThunderLOL-GOAT/starling";
+        assert!(trusted_keys_for(repository).is_empty());
+        assert_eq!(sdk_keys_for(repository), sdk);
+        assert!(!trusted_keys_for(repository).iter().any(|key| sdk.contains(key)));
+        assert!(!sdk_keys_for("arismoko/horizon").iter().any(|key| sdk.contains(key)));
+    }
+
+    #[test]
     fn sdk_key_variable_is_honoured_only_with_debug_assertions() {
         let (signer, _) = SigningKey::generate().unwrap();
         let public = parse_keys(&signer.public_base64()).unwrap()[0];
