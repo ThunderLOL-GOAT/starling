@@ -149,7 +149,7 @@ jobs:
           RELEASE_SIGNING_KEY: ${{ inputs.publish && github.ref == 'refs/heads/main' && secrets.RELEASE_SIGNING_KEY || '' }}
           RELEASE_SIGNING_KEY_NEXT: ${{ inputs.publish && github.ref == 'refs/heads/main' && secrets.RELEASE_SIGNING_KEY_NEXT || '' }}
           SDK_SIGNING_KEY: ${{ inputs.publish && github.ref == 'refs/heads/custom-sdk-trust' && secrets.SDK_SIGNING_KEY || '' }}
-          SDK_ONLY: ${{ github.ref == 'refs/heads/custom-sdk-trust' && 'yes' || '' }}
+          SDK_ONLY: ${{ inputs.publish && github.ref == 'refs/heads/custom-sdk-trust' && 'yes' || '' }}
           EPHEMERAL: ${{ !(inputs.publish && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/custom-sdk-trust')) && 'yes' || '' }}
         run: bash tools/ci/sign_release.sh "$TAG" dist/*
       - uses: actions/upload-artifact@v4
