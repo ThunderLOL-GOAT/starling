@@ -10,4 +10,4 @@ pub use horizon_core::{
 pub mod java_math;
 /// Platform-independent, host-call-free StrictMath functions, including sin/cos/tan/exp/pow.
 pub mod strict_math;
-pub use horizon_core::nbt::{Error as NbtError, NETWORK_NBT_QUOTA};
+pub use horizon_core::nbt::{Error as NbtError, Tag, NETWORK_NBT_QUOTA};
