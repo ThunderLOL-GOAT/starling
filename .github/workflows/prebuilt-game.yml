@@ -27,5 +27,6 @@ jobs:
     uses: ./.github/workflows/sdk-publish.yml
     with:
       commit: ${{ github.sha }}
-      publish: ${{ github.ref == 'refs/heads/main' }}
+      # The custom stable branch publishes SDKs with SDK_SIGNING_KEY; main keeps the existing release key.
+      publish: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/custom-sdk-trust' }}
     secrets: inherit
